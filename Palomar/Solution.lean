@@ -278,7 +278,7 @@ private lemma h1GradLp_coeFn' (L : ℝ)
   change (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.gradProjCLM.compLp u.1 : R3 → R3) x = _
   rw [hx]
   ext j
-  simp [MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.gradProjCLM]; rfl
+  simp [MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.gradProjCLM]
 
 private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
     (ha_c : ∀ j ∈ Finset.Icc 2 N, Continuous (a j))
@@ -286,16 +286,16 @@ private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
     (U H : MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.H1Box3 L) :
     semilinBilin L N a u U.1 H.1 =
       ⟪MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L U,
-        MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L H⟫_ℝ +
+        MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L H⟫ +
       ⟪(MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
           (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).toLp
           (polyNonlin N a u),
-        MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L H⟫_ℝ := by
+        MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L H⟫ := by
   let fLp := (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
     (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).toLp
     (polyNonlin N a u)
   have h1 : ⟪MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L U,
-      MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L H⟫_ℝ =
+      MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L H⟫ =
       ∫ x, dotProduct (fun i : Fin 3 => (U.1 x : EuclideanSpace ℝ (Fin 4)) i.succ)
         (fun j : Fin 3 => (H.1 x : EuclideanSpace ℝ (Fin 4)) j.succ) ∂(μBox3 L) := by
     rw [MeasureTheory.L2.inner_def]
@@ -303,7 +303,7 @@ private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
     filter_upwards [h1GradLp_coeFn' L U, h1GradLp_coeFn' L H] with x hU hH
     rw [hU, hH, EuclideanSpace.inner_eq_star_dotProduct]
     simp [dotProduct, mul_comm]
-  have h2 : ⟪fLp, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L H⟫_ℝ =
+  have h2 : ⟪fLp, MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L H⟫ =
       ∫ x, polyNonlin N a u x * (H.1 x : EuclideanSpace ℝ (Fin 4)) 0 ∂(μBox3 L) := by
     rw [MeasureTheory.L2.inner_def]
     refine integral_congr_ae ?_
@@ -371,7 +371,7 @@ private lemma weakPolySemilinearSol_isSol {L M_a : ℝ} (hL : 0 < L) (hMa : 0 �
         (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L hL g (hg.of_le (by norm_num))) : R3 → ℝ) =ᵐ[μBox3 L] g := by
       filter_upwards [h1ValLp_coeFn' L (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L hL g (hg.of_le (by norm_num))),
         isH1Jet_embH1 hL (hg.of_le (by norm_num))] with x h1 h2
-      rw [h1, h2]; rfl
+      rw [h1]; exact congrArg (fun v : EuclideanSpace ℝ (Fin 4) => v 0) h2
     have hsub_ae := Lp.coeFn_sub
       (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L
         (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.embH1 L hL g (hg.of_le (by norm_num))) +
@@ -568,16 +568,10 @@ theorem partialData_poly_semilinear_interior_log_stability_3d {L M_a M_da η : �
     (fun g h hg hh hgf hhf hsm => dtn_close_to_ext hL hMa N ha_c hb_c ha_b hb_b hdtn g h hg hh hgf hhf hsm)
     hφ hφ_supp hφ_eta
   rw [h1BoxNormSmooth_eq hL (hφ.of_le (by norm_num))] at hst
-  have hfac_nn : 0 ≤ (Real.log (1 / δ)) ^ (-(2 / 5 : ℝ)) * h1BoxNormSmooth L φ := by
-    have hlog_nn : 0 ≤ Real.log (1 / δ) := Real.log_nonneg (by rw [one_le_div hδ]; linarith)
-    exact mul_nonneg (Real.rpow_nonneg hlog_nn _) (Real.sqrt_nonneg _)
-  calc |∫ x in boxSetND b3 L, (a k x - b k x) * φ x|
-      ≤ (MathlibExt.Analysis.Scattering.PartialDataSemilinearStability3D.partialDataPolyStabConst L M_a M_da N k *
-          (4 / η ^ (k - 1) + 4 * (k : ℝ) / η ^ k)) *
-          ((Real.log (1 / δ)) ^ (-(2 / 5 : ℝ)) * h1BoxNormSmooth L φ) := by linarith
-    _ ≤ C_pd * ((Real.log (1 / δ)) ^ (-(2 / 5 : ℝ)) * h1BoxNormSmooth L φ) :=
-          mul_le_mul_of_nonneg_right (le_max_right _ _) hfac_nn
-    _ = C_pd * (Real.log (1 / δ)) ^ (-(2 / 5 : ℝ)) * h1BoxNormSmooth L φ := by ring
+  have hlog_nn : 0 ≤ Real.log (1 / δ) := Real.log_nonneg (by rw [one_le_div hδ]; linarith)
+  exact hst.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hlog_nn _))
+    (Real.sqrt_nonneg _))
 
 theorem disjointFace_poly_semilinear_simultaneous_uniqueness_3d {L M_a : ℝ} (hL : 0 < L)
     (hMa : 0 ≤ M_a) (N : ℕ) :
@@ -627,18 +621,15 @@ theorem disjointFace_poly_semilinear_doubleLog_stability_3d {L M_a M_da : ℝ} (
     have he1 : Real.exp 1 ≤ 3 := by linarith [Real.exp_one_lt_d9]
     have he3 : Real.exp 3 ≤ 27 := by
       have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
-      rw [this]; nlinarith [Real.exp_pos 1]
+      rw [this]
+      calc Real.exp 1 ^ 3 ≤ 3 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le he1 3
+        _ = 27 := by norm_num
     have hlog3 : 3 ≤ Real.log (1 / δ) := by
       simpa using Real.log_le_log (Real.exp_pos 3) (he3.trans h27)
     exact Real.log_nonneg (by linarith)
-  have hfac_nn : 0 ≤ (Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth L φ :=
-    mul_nonneg (Real.rpow_nonneg hll_nn _) (Real.sqrt_nonneg _)
-  calc |∫ x in boxSetND b3 L, ((a k x - b k x) * (topFaceHarm L 0 0 x) ^ (k - 2)) * φ x|
-      ≤ MathlibExt.Analysis.Scattering.DisjointFaceSemilinearStability3D.disjointFacePolyStabConst L M_a M_da N k *
-          ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth L φ) := by linarith
-    _ ≤ C_df * ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth L φ) :=
-          mul_le_mul_of_nonneg_right (le_max_right _ _) hfac_nn
-    _ = C_df * (Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth L φ := by ring
+  exact hst.trans (mul_le_mul_of_nonneg_right
+    (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hll_nn _))
+    (Real.sqrt_nonneg _))
 
 theorem concrete_disjointFace_poly_semilinear_witness_3d :
     let w : R3 → ℝ := fun x =>
@@ -687,19 +678,15 @@ theorem concrete_disjointFace_poly_semilinear_witness_3d :
       have he1 : Real.exp 1 ≤ 3 := by linarith [Real.exp_one_lt_d9]
       have he3 : Real.exp 3 ≤ 27 := by
         have : Real.exp 3 = Real.exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
-        rw [this]; nlinarith [Real.exp_pos 1]
+        rw [this]
+        calc Real.exp 1 ^ 3 ≤ 3 ^ 3 := pow_le_pow_left₀ (Real.exp_pos 1).le he1 3
+          _ = 27 := by norm_num
       have hlog3 : 3 ≤ Real.log (1 / δ) := by
         simpa using Real.log_le_log (Real.exp_pos 3) (he3.trans h27)
       exact Real.log_nonneg (by linarith)
-    have hfac_nn : 0 ≤ (Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ :=
-      mul_nonneg (Real.rpow_nonneg hll_nn _) (Real.sqrt_nonneg _)
-    calc |∫ x in boxSetND b3 1, ((a 3 x - b 3 x) * (topFaceHarm 1 0 0 x) ^ (3 - 2)) * φ x|
-        ≤ MathlibExt.Analysis.Scattering.DisjointFaceSemilinearStability3D.disjointFacePolyStabConst 1 1 (2 * Real.pi) 3 3 *
-            ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ) := by
-          simpa only [mul_assoc] using hst
-      _ ≤ C * ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ) :=
-            mul_le_mul_of_nonneg_right (le_max_right _ _) hfac_nn
-      _ = C * (Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ := by ring
+    exact hst.trans (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.rpow_nonneg hll_nn _))
+      (Real.sqrt_nonneg _))
 
 end SemilinearEllipticCalderon3DChallenge
 end
