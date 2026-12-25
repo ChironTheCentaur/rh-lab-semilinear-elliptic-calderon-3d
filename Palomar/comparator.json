@@ -1,0 +1,53 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_simultaneous_uniqueness_3d",
+    "SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_log_stability_3d",
+    "SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_simultaneous_uniqueness_3d",
+    "SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_interior_log_stability_3d",
+    "SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_simultaneous_uniqueness_3d",
+    "SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_doubleLog_stability_3d",
+    "SemilinearEllipticCalderon3DChallenge.concrete_disjointFace_poly_semilinear_witness_3d"
+  ],
+  "definition_names": [
+    "SemilinearEllipticCalderon3DChallenge.Rd",
+    "SemilinearEllipticCalderon3DChallenge.R3",
+    "SemilinearEllipticCalderon3DChallenge.b3",
+    "SemilinearEllipticCalderon3DChallenge.AnisoMatR",
+    "SemilinearEllipticCalderon3DChallenge.boxCoordEquiv",
+    "SemilinearEllipticCalderon3DChallenge.boxCube",
+    "SemilinearEllipticCalderon3DChallenge.boxPoint",
+    "SemilinearEllipticCalderon3DChallenge.boxSetND",
+    "SemilinearEllipticCalderon3DChallenge.gradVec",
+    "SemilinearEllipticCalderon3DChallenge.VanishesBoxBdryR",
+    "SemilinearEllipticCalderon3DChallenge.\u03bcBox3",
+    "SemilinearEllipticCalderon3DChallenge.H1Ambient",
+    "SemilinearEllipticCalderon3DChallenge.jet4",
+    "SemilinearEllipticCalderon3DChallenge.IsH1Jet",
+    "SemilinearEllipticCalderon3DChallenge.H1Box3",
+    "SemilinearEllipticCalderon3DChallenge.H10Box3",
+    "SemilinearEllipticCalderon3DChallenge.h1AnisoBilin",
+    "SemilinearEllipticCalderon3DChallenge.IsWeakH1AnisoHarmonic",
+    "SemilinearEllipticCalderon3DChallenge.closedBox3",
+    "SemilinearEllipticCalderon3DChallenge.dirDerivR",
+    "SemilinearEllipticCalderon3DChallenge.h1BoxNormSmooth",
+    "SemilinearEllipticCalderon3DChallenge.polyNonlin",
+    "SemilinearEllipticCalderon3DChallenge.semilinBilin",
+    "SemilinearEllipticCalderon3DChallenge.IsWeakH1PolySemilinearSol",
+    "SemilinearEllipticCalderon3DChallenge.HasWeakH1PolyDtNClose",
+    "SemilinearEllipticCalderon3DChallenge.VanishesNegFace0",
+    "SemilinearEllipticCalderon3DChallenge.VanishesOffTopFace",
+    "SemilinearEllipticCalderon3DChallenge.VanishesOffBotFace",
+    "SemilinearEllipticCalderon3DChallenge.dirSine1D",
+    "SemilinearEllipticCalderon3DChallenge.dirSine3D",
+    "SemilinearEllipticCalderon3DChallenge.faceHarmFreq",
+    "SemilinearEllipticCalderon3DChallenge.topFaceHarm"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

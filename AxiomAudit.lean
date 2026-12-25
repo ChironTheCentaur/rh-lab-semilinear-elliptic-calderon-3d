@@ -1,0 +1,15 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_simultaneous_uniqueness_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_log_stability_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_simultaneous_uniqueness_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_interior_log_stability_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_simultaneous_uniqueness_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_doubleLog_stability_3d
+#print axioms SemilinearEllipticCalderon3DChallenge.concrete_disjointFace_poly_semilinear_witness_3d

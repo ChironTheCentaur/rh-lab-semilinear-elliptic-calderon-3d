@@ -1,0 +1,19 @@
+{
+  "title": "3D Polynomial Semilinear Elliptic Calderon: Global, Local Partial-Data, and Disjoint Opposite-Face Uniqueness and Stability (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of higher-order linearization uniqueness and quantitative stability for 3D polynomial semilinear elliptic Calderon problems in full, local partial-data (Gamma x Gamma), and disjoint opposite-face (F_+ x F_-) geometries.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Calderon problem",
+    "semilinear elliptic PDE",
+    "higher-order linearization",
+    "partial data",
+    "inverse problems"
+  ]
+}

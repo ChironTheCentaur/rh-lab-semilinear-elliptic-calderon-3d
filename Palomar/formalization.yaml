@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 3D Polynomial Semilinear Elliptic Calderon — Global, Local Partial-Data, and Disjoint Opposite-Face Uniqueness and Stability
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization of the inverse boundary value problem for 3D polynomial semilinear elliptic equations (-Delta u + sum_(k=2)^N a_k(x) u^k = 0) on the cube Q_L in realizable weak H^1(Q_L) intersect C(closedBox3 L) energy space via higher-order linearization: (1) global simultaneous uniqueness of all continuous signed coefficients a_2,...,a_N and O((log(1/delta))^(-1)) H^(-1) stability; (2) local partial-data (Gamma x Gamma, traces and tests vanishing on x_0 = -L/2) simultaneous uniqueness and O((log(1/delta))^(-2/5)) interior H^(-1) stability; (3) disjoint single-face opposite-face (F_+ x F_-, dist(F_+, F_-) = L > 0) simultaneous uniqueness and O((log log(1/delta))^(-1/5)) double-logarithmic weighted H^(-1) stability (overcoming the disjoint-patch obstruction of the linear Calderon problem); and (4) a concrete degree-3 separation and realizable-solution witness.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  msc2020:
+  - 35R30
+  - 35J61
+  - 35J25
+sources:
+- title: An inverse problem for a semi-linear elliptic equation in Riemannian geometries
+  authors:
+  - Ali Feizmohammadi
+  - Lauri Oksanen
+  type: paper
+  location: Journal of Differential Equations 269 (2020), no. 6, 4683-4719; doi:10.1016/j.jde.2020.03.037
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts the higher-order linearization method for semilinear elliptic Calderon problems to 3D polynomial nonlinearities on Q_L with realizable weak H^1 intersect C DtN maps, adding explicit quantitative logarithmic and double-logarithmic stability.
+- title: Inverse problems for elliptic equations with power type nonlinearities
+  authors:
+  - Matti Lassas
+  - Tony Liimatainen
+  - Yi-Hsuan Lin
+  - Mikko Salo
+  type: paper
+  location: Journal de Mathematiques Pures et Appliquees 145 (2021), 44-82; doi:10.1016/j.matpur.2020.11.006
+  relationship: adapts
+  author_endorsement: n/a
+  note: Adapts higher-order linearization for power-type and polynomial semilinear elliptic inverse problems to full-data, local partial-data (Gamma x Gamma), and disjoint opposite-face (F_+ x F_-) geometries on the 3D cube Q_L, together with quantitative stability.
+completeness:
+  scope: complete
+  note: All 7 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized 3D Dirichlet Green operator on Q_L, Banach fixed-point small-data H^1 intersect C solvability for polynomial semilinearities, higher-order multilinear linearization, global O((log(1/delta))^(-1)) stability, local partial-data O((log(1/delta))^(-2/5)) stability, shifted symmetric-angle harmonic resonance and Bernstein quantitative Laplace inversion for disjoint opposite-face F_+ x F_- uniqueness and O((log log(1/delta))^(-1/5)) stability, and concrete degree-3 separation witnesses.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Scope notes: formulated on the 3D cube Q_L = (-L/2, L/2)^3 for polynomial nonlinearities sum_(k=2)^N a_k(x) u^k with continuous bounded signed coefficients (and C^1 partial-derivative bounds for quantitative partial-data and disjoint-face stability), using realizable weak H^1 intersect C Dirichlet-to-Neumann pairings on small-data solutions (|u| <= r).'
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: SemilinearEllipticCalderon3DChallenge
+  statements:
+  - source: Global simultaneous inductive uniqueness of all polynomial coefficients a_2,...,a_N
+    lean: SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_simultaneous_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges weak H^1 intersect C DtN pairings to SemilinearPolynomialCalderon3D.poly_semilinear_calderon_simultaneous_uniqueness_3D.
+  - source: Global O((log(1/delta))^(-1)) H^(-1)(Q_L) logarithmic stability for a_k - b_k
+    lean: SemilinearEllipticCalderon3DChallenge.poly_semilinear_calderon_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to SemilinearPolynomialCalderon3D.poly_semilinear_calderon_log_stability_3D.
+  - source: Local partial-data (Gamma x Gamma) simultaneous uniqueness with inaccessible face x_0 = -L/2
+    lean: SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_simultaneous_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PartialDataSemilinearCalderon3D.partialData_poly_semilinear_simultaneous_uniqueness_3D.
+  - source: Local partial-data (Gamma x Gamma) O((log(1/delta))^(-2/5)) interior H^(-1)(Q_L) stability
+    lean: SemilinearEllipticCalderon3DChallenge.partialData_poly_semilinear_interior_log_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to PartialDataSemilinearStability3D.partialData_poly_semilinear_interior_Hminus1_stability_3D.
+  - source: Disjoint opposite-face (F_+ x F_-) simultaneous uniqueness (dist(F_+, F_-) = L > 0)
+    lean: SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_simultaneous_uniqueness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to DisjointFaceSemilinearCalderon3D.disjointFace_poly_semilinear_simultaneous_uniqueness_3D.
+  - source: Disjoint opposite-face (F_+ x F_-) O((log log(1/delta))^(-1/5)) double-logarithmic weighted H^(-1) stability
+    lean: SemilinearEllipticCalderon3DChallenge.disjointFace_poly_semilinear_doubleLog_stability_3d
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to DisjointFaceSemilinearStability3D.disjointFace_poly_semilinear_doubleLog_Hminus1_stability_3D.
+  - source: Non-vacuity and disjoint-face separation witness with realizable weak H^1 intersect C solutions
+    lean: SemilinearEllipticCalderon3DChallenge.concrete_disjointFace_poly_semilinear_witness_3d
+    module: Palomar.Solution
+    status: proved
+    note: Combines DisjointFaceSemilinearCalderon3D.concrete_disjointFace_poly_semilinear_witness_3D and DisjointFaceSemilinearStability3D.concrete_disjointFace_poly_semilinear_stability_witness_3D.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
