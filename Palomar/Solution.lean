@@ -695,7 +695,8 @@ theorem concrete_disjointFace_poly_semilinear_witness_3d :
       mul_nonneg (Real.rpow_nonneg hll_nn _) (Real.sqrt_nonneg _)
     calc |∫ x in boxSetND b3 1, ((a 3 x - b 3 x) * (topFaceHarm 1 0 0 x) ^ (3 - 2)) * φ x|
         ≤ MathlibExt.Analysis.Scattering.DisjointFaceSemilinearStability3D.disjointFacePolyStabConst 1 1 (2 * Real.pi) 3 3 *
-            ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ) := by linarith
+            ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ) := by
+          simpa only [mul_assoc] using hst
       _ ≤ C * ((Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ) :=
             mul_le_mul_of_nonneg_right (le_max_right _ _) hfac_nn
       _ = C * (Real.log (Real.log (1 / δ))) ^ (-(1 / 5 : ℝ)) * h1BoxNormSmooth 1 φ := by ring
