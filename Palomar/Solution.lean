@@ -294,6 +294,9 @@ private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
   let fLp := (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
     (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).toLp
     (polyNonlin N a u)
+  have hf_ae : (fLp : R3 → ℝ) =ᵐ[μBox3 L] polyNonlin N a u :=
+    (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
+      (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).coeFn_toLp
   have h1 : ⟪MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L U,
       MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1GradLp L H⟫ =
       ∫ x, dotProduct (fun i : Fin 3 => (U.1 x : EuclideanSpace ℝ (Fin 4)) i.succ)
@@ -307,9 +310,7 @@ private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
       ∫ x, polyNonlin N a u x * (H.1 x : EuclideanSpace ℝ (Fin 4)) 0 ∂(μBox3 L) := by
     rw [MeasureTheory.L2.inner_def]
     refine integral_congr_ae ?_
-    filter_upwards [(MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
-      (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).coeFn_toLp,
-      h1ValLp_coeFn' L H] with x hf hH
+    filter_upwards [hf_ae, h1ValLp_coeFn' L H] with x hf hH
     rw [hf, hH, Real.inner_eq_mul, mul_comm]
   have hi1 : Integrable (fun x => dotProduct (fun i : Fin 3 => (U.1 x : EuclideanSpace ℝ (Fin 4)) i.succ)
       (fun j : Fin 3 => (H.1 x : EuclideanSpace ℝ (Fin 4)) j.succ)) (μBox3 L) := by
@@ -322,9 +323,7 @@ private lemma semilinBilin_eq_inner {L : ℝ} {N : ℕ} {a : ℕ → R3 → ℝ}
   have hi2 : Integrable (fun x => polyNonlin N a u x * (H.1 x : EuclideanSpace ℝ (Fin 4)) 0) (μBox3 L) := by
     refine (MeasureTheory.L2.integrable_inner (𝕜 := ℝ) fLp
       (MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.h1ValLp L H)).congr ?_
-    filter_upwards [(MathlibExt.Analysis.Scattering.BoxSobolevH1DtN3D.memLp_two_μBox3_of_continuous L
-      (MathlibExt.Analysis.Scattering.SemilinearPolynomialCalderon3D.continuous_polyNonlin ha_c hu)).coeFn_toLp,
-      h1ValLp_coeFn' L H] with x hf hH
+    filter_upwards [hf_ae, h1ValLp_coeFn' L H] with x hf hH
     rw [hf, hH, Real.inner_eq_mul, mul_comm]
   rw [h1, h2, ← integral_add hi1 hi2]
   rfl
